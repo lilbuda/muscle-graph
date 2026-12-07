@@ -1,4 +1,3 @@
-import './styles.css';
 import { getPage, pages } from './content/index.js';
 import { arrow, escapeHtml } from './html.js';
 import { renderFooter, renderNavigation, renderPage } from './render.js';

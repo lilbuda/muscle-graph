@@ -57,7 +57,7 @@ function showcaseMarkup(full = false): string {
 function renderOverview(): string {
   return `<div class="overview-hero">
     <div class="hero-copy">
-      <h1>Interactive muscle maps for the web</h1>
+      <h1>Interactive muscle maps</h1>
       <p class="hero-description">Show which muscles an exercise targets. Choose a body model, highlight regions from workout data, and style the map to match your app.</p>
       <div class="hero-actions">
         <a class="button-primary" href="/docs/installation">Get started ${arrow}</a>
