@@ -1,4 +1,3 @@
-import './styles.css';
 import { getPage, pages } from './content/index.js';
 import { arrow, escapeHtml } from './html.js';
 import { renderFooter, renderNavigation, renderPage } from './render.js';
@@ -44,7 +43,7 @@ function updateThemeButton(): void {
   themeToggle.innerHTML = dark
     ? '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4" stroke="currentColor" stroke-width="1.3"/></svg>'
     : '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.6 12.7A7.2 7.2 0 0 1 7.3 3.4a7.2 7.2 0 1 0 9.3 9.3Z" stroke="currentColor" stroke-width="1.3"/></svg>';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171b17' : '#f7f7f2');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#181818' : '#ffffff');
 }
 
 function refreshSearch(): void {

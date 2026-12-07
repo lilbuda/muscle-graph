@@ -3,6 +3,7 @@ import createMuscleGraph, {
   type BodyType, type ExerciseData, type MuscleGraphOptions,
 } from '../../src/index.js';
 import { codeBlock } from './html.js';
+import { mountSelect } from './select.js';
 
 export interface ShowcaseController {
   setTheme(): void;
@@ -44,10 +45,11 @@ export function mountShowcase(root: HTMLElement): ShowcaseController | undefined
   ] as const;
 
   function render(): void {
+    syncPicker?.();
     const data = selected ? [{ name: 'Selected muscle', muscles: [selected], frequency: 3 }] : presets[preset?.value ?? 'upper'] ?? [];
     for (const [index, graph] of graphs.entries()) {
       graph.update({ ...colors, bodyType, data,
-        highlightedColors: [colors.hoverColor ?? '#b55e43'],
+        highlightedColors: [colors.hoverColor ?? '#3f3f3f'],
         ariaLabel: `${bodyType === 'male' ? 'Male' : 'Female'} ${index === 0 ? 'anterior' : 'posterior'} muscle map`,
       });
     }
@@ -67,13 +69,13 @@ export function mountShowcase(root: HTMLElement): ShowcaseController | undefined
       bodyColor: style.getPropertyValue('--map-muscle').trim(),
       bodyFillColor: 'transparent',
       bodyOutlineColor: style.getPropertyValue('--map-outline').trim(),
-      outlineColor: style.getPropertyValue('--bg').trim(),
+      outlineColor: style.getPropertyValue('--atlas').trim(),
       hoverColor: style.getPropertyValue('--map-highlight').trim(),
       ...customColors,
     };
     for (const [selector, property] of colorInputs) {
       const input = root.querySelector<HTMLInputElement>(selector);
-      if (input) input.value = colors[property] === 'transparent' ? style.getPropertyValue('--bg').trim() : colors[property] ?? '#ffffff';
+      if (input) input.value = colors[property] === 'transparent' ? style.getPropertyValue('--atlas').trim() : colors[property] ?? '#ffffff';
     }
     render();
   }
@@ -88,6 +90,8 @@ export function mountShowcase(root: HTMLElement): ShowcaseController | undefined
     }
     picker.addEventListener('change', () => { selected = picker.value as MuscleType || undefined; render(); }, { signal: abort.signal });
   }
+  const syncPicker = picker ? mountSelect(picker, abort.signal) : undefined;
+  if (preset) mountSelect(preset, abort.signal);
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-body]')) {
     button.addEventListener('click', () => { bodyType = button.dataset.body as BodyType; render(); }, { signal: abort.signal });
   }
